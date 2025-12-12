@@ -1,4 +1,4 @@
-# AI Resume Builder
+# Resume Builder
 
 A full-stack **AI-powered resume builder** with local authentication and MySQL database.   
 Frontend is built in **React (Vite + Bootstrap 5)**, backend is built in **Flask**.
@@ -35,7 +35,7 @@ Frontend is built in **React (Vite + Bootstrap 5)**, backend is built in **Flask
 
 ### 1️⃣ Clone the Repository
 git clone https://github.com/YOUR_USERNAME/AI-Resume-Builder.git
-cd AI-Resume-Builder
+cd Resume-Builder
 
 text
 
