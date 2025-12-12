@@ -1,0 +1,64 @@
+.avatar-upload-component {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  
+  .avatar-display {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+  
+  .avatar-image {
+    transition: opacity 0.3s ease;
+  }
+  
+  .avatar-image:hover {
+    opacity: 0.8;
+  }
+  
+  .avatar-upload-label {
+    display: inline-block;
+    padding: 6px 12px;
+    background-color: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    color: #495057;
+    transition: background-color 0.3s ease;
+  }
+  
+  .avatar-upload-label:hover {
+    background-color: #e9ecef;
+  }
+  
+  .upload-text {
+    user-select: none;
+  }
+  
+  .avatar-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+  
+  .avatar-upload-btn {
+    transition: background-color 0.3s ease;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  
+  .avatar-upload-btn:hover:not(:disabled) {
+    background-color: #0056b3 !important;
+  }
+  
+  .avatar-upload-btn.disabled {
+    opacity: 0.6;
+  }
+  

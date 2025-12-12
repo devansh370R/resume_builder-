@@ -1,0 +1,86 @@
+/* frontend/src/components/resume/components/ui/Toaster.css */
+.custom-toaster-root {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 12px;
+    z-index: 99999;
+    pointer-events: none;
+}
+
+.custom-toast {
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 260px;
+    max-width: 420px;
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 14px 18px;
+    box-shadow: 0 10px 30px rgba(20, 18, 40, 0.08);
+    border: 1px solid rgba(0, 0, 0, 0.03);
+    font-weight: 600;
+    color: #111827;
+    transform: translateY(10px);
+    opacity: 0;
+    animation: toast-in 300ms ease forwards;
+    position: relative;
+}
+
+.custom-toast.toast-success {
+    background: linear-gradient(180deg, #f8fff7, #ffffff);
+    color: #065f46;
+}
+
+.custom-toast.toast-error {
+    background: linear-gradient(180deg, #fff7f7, #ffffff);
+    color: #7f1d1d;
+}
+
+.toast-message {
+    flex: 1;
+    font-size: 0.95rem;
+    line-height: 1;
+}
+
+.toast-close {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    color: #6b7280;
+    padding: 6px;
+    border-radius: 8px;
+}
+
+.toast-close:hover {
+    color: #374151;
+}
+
+@keyframes toast-in {
+    from {
+        transform: translateY(10px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@media (max-width: 640px) {
+    .custom-toaster-root {
+        right: 12px;
+        left: 12px;
+        bottom: 14px;
+    }
+
+    .custom-toast {
+        min-width: 0;
+        width: 100%;
+    }
+}

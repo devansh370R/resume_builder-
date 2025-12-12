@@ -1,0 +1,53 @@
+/* Keep styles scoped; avoid overriding Bootstrap globally */
+
+/* Dropdown panel tweaks */
+.theme-popover {
+    min-width: 220px;
+    border-radius: 0.5rem;
+}
+
+/* Swatch grid */
+.color-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 26px);
+    gap: 10px;
+}
+
+/* Individual color swatch buttons */
+.swatch {
+    height: 26px;
+    width: 26px;
+    border-radius: 50%;
+    border: 2px solid #e5e7eb;
+    /* light gray ring */
+    outline: none;
+    cursor: pointer;
+    padding: 0;
+    transition: transform 120ms ease, box-shadow 120ms ease, border-color 120ms ease;
+}
+
+.swatch:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(17, 24, 39, 0.15);
+    /* subtle dark shadow */
+    border-color: #cbd5e1;
+    /* slightly darker ring on hover */
+}
+
+.swatch:focus-visible {
+    border-color: #6f42ff;
+    /* accent focus */
+    box-shadow: 0 0 0 3px rgba(111, 66, 255, 0.25);
+}
+
+/* Selected state: thicker dark ring */
+.swatch-selected {
+    border-color: #111827;
+}
+
+/* Ensure dropdown positions correctly near the trigger */
+.dropdown-menu.theme-popover {
+    inset: auto auto auto 0 !important;
+    /* align under the button, left */
+    transform: translate3d(0, 0, 0) !important;
+}

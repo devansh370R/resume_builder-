@@ -1,0 +1,160 @@
+/* Hero background wrapper - unique ID targeting */
+#hero-bg-wrapper-8245 {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -10;
+    overflow: hidden;
+    pointer-events: none; /* Prevent interfering with clicks */
+  }
+  
+  /* Canvas with unique ID - fills viewport */
+  #hero-canvas-8245 {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw !important;
+    height: 100vh !important;
+    display: block;
+    background: transparent;
+    pointer-events: none;
+  }
+  
+  /* Floating particles container - unique ID targeting */
+  #floating-particles-8245 {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1; /* Just above canvas */
+    pointer-events: none;
+  }
+  
+  /* Individual floating particles */
+  #particle-1-8245 {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 50%;
+    animation: hero-float-8245 6s ease-in-out infinite;
+    top: 20%;
+    left: 10%;
+    animation-delay: 0s;
+    animation-duration: 8s;
+  }
+  
+  #particle-2-8245 {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 50%;
+    animation: hero-float-8245 6s ease-in-out infinite;
+    top: 40%;
+    left: 20%;
+    animation-delay: 1.5s;
+    animation-duration: 10s;
+  }
+  
+  #particle-3-8245 {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 50%;
+    animation: hero-float-8245 6s ease-in-out infinite;
+    top: 60%;
+    left: 30%;
+    animation-delay: 3s;
+    animation-duration: 12s;
+  }
+  
+  #particle-4-8245 {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 50%;
+    animation: hero-float-8245 6s ease-in-out infinite;
+    top: 80%;
+    left: 40%;
+    animation-delay: 4.5s;
+    animation-duration: 14s;
+  }
+  
+  #particle-5-8245 {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 50%;
+    animation: hero-float-8245 6s ease-in-out infinite;
+    top: 15%;
+    left: 85%;
+    animation-delay: 6s;
+    animation-duration: 9s;
+  }
+  
+  /* Unique keyframe animation for floating particles */
+  @keyframes hero-float-8245 {
+    0%, 100% {
+      transform: translateY(0px) translateX(0px);
+      opacity: 1;
+    }
+    25% {
+      transform: translateY(-20px) translateX(10px);
+      opacity: 0.8;
+    }
+    50% {
+      transform: translateY(-40px) translateX(-5px);
+      opacity: 0.6;
+    }
+    75% {
+      transform: translateY(-20px) translateX(-10px);
+      opacity: 0.8;
+    }
+  }
+/* Loading container covers full viewport and centers content */
+.loading-container {
+    position: fixed;
+    inset: 0; /* top:0; right:0; bottom:0; left:0; */
+    display: flex;
+    align-items: center;      /* vertical centering */
+    justify-content: center;  /* horizontal centering */
+    background-color: #f8fafc; /* optional: light background */
+    z-index: 1050;            /* above most content */
+  }
+  
+  /* Inner loading content - vertical stacking */
+  .loading-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    text-align: center;
+    color: #3b82f6; /* Tailwind blue-500 or adjust as needed */
+  }
+  
+  /* Optional: loading text style */
+  .loading-text {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #2563eb; /* Tailwind blue-600 */
+  }
+  
+  /* Optional: size the ripple loader */
+  .lds-ripple {
+    width: 64px;
+    height: 64px;
+    position: relative;
+  }
+  
+  /* Ensure ripple circles have visible border color */
+  .lds-ripple div {
+    border-color: #3b82f6;
+  }
+    

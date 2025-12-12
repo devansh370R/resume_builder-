@@ -1,0 +1,269 @@
+/* EditResume.css - grid layout, preview styling, and custom toaster styles */
+
+:root {
+    --accent: #a689fc;
+    --accent-strong: #6f42ff;
+    --card-bg: rgba(255, 255, 255, 0.9);
+    --page-bg: transparent;
+  }
+  
+  /* App layout and main content adjusted for Hero background */
+  .app-layout,
+  .main-content {
+    background: var(--page-bg) !important;
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    padding: 0; /* Remove default padding */
+  }
+  
+  /* page layout */
+  .resume-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 2rem;
+    padding: 2rem;
+    background: transparent;
+    min-height: 100vh;
+  }
+
+/* left form card */
+.resume-form {
+    background: var(--card-bg);
+    border-radius: 1rem;
+    box-shadow: 0 6px 26px rgba(20, 18, 40, 0.06);
+    padding: 2rem;
+    border-top: 6px solid var(--accent);
+    overflow-y: auto;
+}
+
+/* right preview card */
+.resume-preview {
+    background: var(--card-bg);
+    border-radius: 1rem;
+    box-shadow: 0 6px 26px rgba(20, 18, 40, 0.06);
+    padding: 2rem;
+    overflow-y: auto;
+}
+
+/* responsive */
+@media (max-width: 900px) {
+    .resume-grid {
+        grid-template-columns: 1fr;
+        padding: 1rem;
+        gap: 1rem;
+    }
+
+    .resume-form,
+    .resume-preview {
+        padding: 1rem;
+        border-radius: 0.6rem;
+    }
+}
+
+/* inside form section (FormSection.jsx) */
+.form-section-inner {
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+.form-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.form-sub {
+    color: #6b7280;
+    margin-bottom: 1.25rem;
+}
+
+/* label and input styles */
+label {
+    display: block;
+    margin-bottom: 1rem;
+}
+
+.label-title {
+    font-size: 0.95rem;
+    margin-bottom: 0.45rem;
+    color: #4b2c2c;
+}
+
+input {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid #e5e7eb;
+    background: #eef6ff;
+    outline: none;
+    font-size: 0.95rem;
+    box-sizing: border-box;
+}
+
+/* two-column rows */
+.row.two-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+/* actions row */
+.actions {
+    margin-top: 1.25rem;
+    display: flex;
+    gap: 0.5rem;
+    justify-content: flex-end;
+}
+
+.btn {
+    padding: 10px 16px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background: linear-gradient(90deg, var(--accent), var(--accent-strong));
+    color: white;
+    box-shadow: 0 6px 14px rgba(106, 90, 255, 0.12);
+}
+
+/* small tweaks for preview area */
+.resume-preview .preview-header {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+/* -------------------------------
+     Custom Toaster (bottom-right)
+     ------------------------------- */
+
+/* container for toasts (bottom-right) */
+/* Portaled to document.body by ToasterProvider, so it won't be clipped */
+.custom-toaster-root {
+    position: fixed;
+    right: 24px;
+    /* distance from right edge */
+    bottom: 24px;
+    /* distance from bottom edge */
+    display: flex;
+    flex-direction: column-reverse;
+    /* newest appear at bottom like screenshot */
+    gap: 12px;
+    z-index: 99999;
+    pointer-events: none;
+    /* allow clicking through empty area */
+}
+
+/* individual toast card */
+.custom-toast {
+    pointer-events: auto;
+    /* allow interaction (close button) */
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 260px;
+    max-width: 420px;
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 14px 18px;
+    box-shadow: 0 10px 30px rgba(20, 18, 40, 0.08);
+    border: 1px solid rgba(0, 0, 0, 0.03);
+    font-weight: 600;
+    color: #111827;
+    transform: translateY(10px);
+    opacity: 0;
+    animation: toast-in 300ms ease forwards;
+    position: relative;
+}
+
+/* variant colors for success / error (optional) */
+.custom-toast.toast-success {
+    background: linear-gradient(180deg, #f8fff7, #ffffff);
+    color: #065f46;
+}
+
+.custom-toast.toast-error {
+    background: linear-gradient(180deg, #fff7f7, #ffffff);
+    color: #7f1d1d;
+}
+
+/* message area */
+.toast-message {
+    flex: 1;
+    font-size: 0.95rem;
+    line-height: 1;
+}
+
+/* close button */
+.toast-close {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    color: #6b7280;
+    padding: 6px;
+    border-radius: 8px;
+}
+
+.toast-close:hover {
+    color: #374151;
+}
+
+/* subtle entrance animation (slide-up + fade in) */
+@keyframes toast-in {
+    from {
+        transform: translateY(10px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* responsive adjustments */
+@media (max-width: 640px) {
+    .custom-toaster-root {
+        right: 12px;
+        left: 12px;
+        bottom: 14px;
+    }
+
+    .custom-toast {
+        min-width: 0;
+        width: 100%;
+    }
+}
+
+/* -------------------------------
+     (Optional) Sonner compatibility selectors
+     Keep these if you still use Sonner anywhere; otherwise safe to remove.
+     ------------------------------- */
+
+/* container override if sonner used elsewhere */
+[data-sonner] {
+    z-index: 99999;
+}
+
+/* quick style overrides for sonner classes if present */
+.sonner_toast,
+[data-sonner] .sonner_toast {
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(20, 18, 40, 0.08);
+    font-weight: 500;
+}
+
+.sonner_toast--success,
+[data-sonner] .sonner_toast--success {
+    background: linear-gradient(90deg, #ecfdf5, #f0f9ff);
+    color: #064e3b;
+}
+
+.sonner_toast--error,
+[data-sonner] .sonner_toast--error {
+    background: linear-gradient(90deg, #fff7f7, #fff1f2);
+    color: #7f1d1d;
+}
